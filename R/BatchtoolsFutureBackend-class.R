@@ -920,7 +920,9 @@ result.BatchtoolsFuture <- function(future, cleanup = TRUE, ...) {
   }
 
   future[["result"]] <- result
-  if (inherits(result, "FutureInterruptError")) {
+  if (inherits(result, "FutureCanceledError")) {
+    future[["state"]] <- "canceled"
+  } else if (inherits(result, "FutureInterruptError")) {
     future[["state"]] <- "interrupted"
   } else if (inherits(result, "FutureError")) {
     future[["state"]] <- "failed"
@@ -946,7 +948,7 @@ result.BatchtoolsFuture <- function(future, cleanup = TRUE, ...) {
 } ## result()
 
 
-#' @importFrom future FutureInterruptError FutureLaunchError FutureWarning
+#' @importFrom future FutureCanceledError FutureInterruptError FutureLaunchError FutureWarning
 #' @importFrom batchtools loadResult waitForJobs
 #' @importFrom utils tail
 await <- function(future, cleanup = TRUE, ...) {
@@ -1095,7 +1097,11 @@ await <- function(future, cleanup = TRUE, ...) {
       }	
       if (any(c("submitted", "started") %in% stat)) {
         msg <- sprintf("Future (%s) of class %s expired, which indicates that it crashed or was killed.%s", label, class(future)[1], hints)
-        result <- FutureInterruptError(msg, future = future)
+        if (future[["state"]] %in% "canceled") {
+          result <- FutureCanceledError(msg, future = future)
+        } else {
+          result <- FutureInterruptError(msg, future = future)
+        }
       } else {
         msg <- sprintf("Future (%s) of class %s failed to launch.%s", label, class(future)[1], hints)
         result <- FutureLaunchError(msg, future = future)
@@ -1103,7 +1109,11 @@ await <- function(future, cleanup = TRUE, ...) {
     } else if (future[["state"]] %in% c("canceled", "interrupted")) {
       label <- sQuoteLabel(future)
       msg <- sprintf("Future (%s) of class %s was %s", label, class(future)[1], future[["state"]])
-      result <- FutureInterruptError(msg, future = future)
+      if (future[["state"]] %in% "canceled") {
+        result <- FutureCanceledError(msg, future = future)
+      } else {
+        result <- FutureInterruptError(msg, future = future)
+      }
     } else if (is_na(stat)) {
       msg <- sprintf("BatchtoolsDeleted: Cannot retrieve value. Future ('%s') deleted: %s", label, reg$file.dir) #nolint
       stop(BatchtoolsFutureError(msg, future = future))
@@ -1112,7 +1122,11 @@ await <- function(future, cleanup = TRUE, ...) {
   } else if (future[["state"]] %in% c("canceled", "interrupted")) {
     label <- sQuoteLabel(future)
     msg <- sprintf("Future (%s) of class %s was %s", label, class(future)[1], future[["state"]])
-    result <- FutureInterruptError(msg, future = future)
+    if (future[["state"]] %in% "canceled") {
+      result <- FutureCanceledError(msg, future = future)
+    } else {
+      result <- FutureInterruptError(msg, future = future)
+    }
   } else {
     label <- sQuoteLabel(future)
     cleanup <- FALSE
