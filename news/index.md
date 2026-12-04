@@ -4,6 +4,10 @@
 
 ### Bug Fixes
 
+- [`result()`](https://future.futureverse.org/reference/result.html) on
+  a canceled and interrupted `BatchtoolsFuture` signaled a
+  `FutureInterruptError` instead of a `FutureCanceledError`.
+
 - When a **batchtools** job ended in status `"error"` (e.g. failing to
   load a package specified via `packages`),
   [`result()`](https://future.futureverse.org/reference/result.html)

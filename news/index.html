@@ -71,7 +71,8 @@
 <h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>When a <strong>batchtools</strong> job ended in status <code>"error"</code> (e.g. failing to load a package specified via <code>packages</code>), <code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> signaled a <code>BatchtoolsFutureError</code> without recording the error, updating the future’s state to <code>"failed"</code>, or unregistering the future from the backend. This left the future stuck in state <code>"running"</code>, occupying a worker slot and causing subsequent launches to fail with <code>Cannot reset a running future</code>.</li>
+<ul><li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled and interrupted <code>BatchtoolsFuture</code> signaled a <code>FutureInterruptError</code> instead of a <code>FutureCanceledError</code>.</p></li>
+<li><p>When a <strong>batchtools</strong> job ended in status <code>"error"</code> (e.g. failing to load a package specified via <code>packages</code>), <code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> signaled a <code>BatchtoolsFutureError</code> without recording the error, updating the future’s state to <code>"failed"</code>, or unregistering the future from the backend. This left the future stuck in state <code>"running"</code>, occupying a worker slot and causing subsequent launches to fail with <code>Cannot reset a running future</code>.</p></li>
 </ul></div>
 </div>
     <div class="section level2">
