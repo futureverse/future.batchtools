@@ -1,5 +1,4 @@
 library(future)
-library(listenv)
 
 message("*** batchtools_local() ...")
 
@@ -44,11 +43,13 @@ print(v)
 stopifnot(v == 0)
 
 
-message("*** batchtools_local() with globals (tricky)")
-x <- listenv()
-for (ii in 1:2) x[[ii]] <- future({ ii }, globals = TRUE)
-v <- unlist(value(x))
-stopifnot(all(v == 1:2))  ## Make sure globals are frozen
+if (requireNamespace("listenv", quietly = TRUE)) {
+  message("*** batchtools_local() with globals (tricky)")
+  x <- listenv::listenv()
+  for (ii in 1:2) x[[ii]] <- future({ ii }, globals = TRUE)
+  v <- unlist(value(x))
+  stopifnot(all(v == 1:2))  ## Make sure globals are frozen
+}
 
 
 message("*** batchtools_local() and errors")

@@ -1,6 +1,5 @@
 library(future)
 library(batchtools)
-library(listenv)
 
 message("*** batchtools_custom() ...")
 
@@ -73,13 +72,15 @@ print(v)
 stopifnot(v == 0)
 
 
-message("*** batchtools_custom()  w/ 'cluster.functions' with globals (tricky)")
-x <- listenv()
-for (ii in 1:2) {
-  x[[ii]] <- future({ ii }, globals = TRUE)
+if (requireNamespace("listenv", quietly = TRUE)) {
+  message("*** batchtools_custom()  w/ 'cluster.functions' with globals (tricky)")
+  x <- listenv::listenv()
+  for (ii in 1:2) {
+    x[[ii]] <- future({ ii }, globals = TRUE)
+  }
+  v <- unlist(value(x))
+  stopifnot(all(v == 1:2))  ## Make sure globals are frozen
 }
-v <- unlist(value(x))
-stopifnot(all(v == 1:2))  ## Make sure globals are frozen
 
 
 message("*** batchtools_custom() w/ 'cluster.functions' and errors")

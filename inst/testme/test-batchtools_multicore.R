@@ -1,7 +1,6 @@
 #' @tags skip_on_cran
 
 library(future)
-library(listenv)
 
 message("*** batchtools_multicore() ...")
 
@@ -61,19 +60,21 @@ for (cores in 1:min(2L, availableCores("multicore"))) {
     }
 
 
-    mprintf("*** batchtools_multicore(..., globals = %s) with globals and blocking\n", globals) #nolint
-    x <- listenv()
-    for (ii in 1:2) {
-      mprintf(" - Creating batchtools_multicore future #%d ...\n", ii)
-      x[[ii]] <- future({ ii }, globals = globals)
-    }
-    mprintf(" - Resolving %d batchtools_multicore futures\n", length(x))
-    if (globals || f$config$reg$cluster.functions$name == "Multicore") {
-      v <- unlist(value(x))
-      stopifnot(all(v == 1:2))
-    } else {
-      v <- lapply(x, FUN = function(f) tryCatch(value(f), error = identity))
-      stopifnot(all(sapply(v, FUN = inherits, "error")))
+    if (requireNamespace("listenv", quietly = TRUE)) {
+      mprintf("*** batchtools_multicore(..., globals = %s) with globals and blocking\n", globals) #nolint
+      x <- listenv::listenv()
+      for (ii in 1:2) {
+        mprintf(" - Creating batchtools_multicore future #%d ...\n", ii)
+        x[[ii]] <- future({ ii }, globals = globals)
+      }
+      mprintf(" - Resolving %d batchtools_multicore futures\n", length(x))
+      if (globals || f$config$reg$cluster.functions$name == "Multicore") {
+        v <- unlist(value(x))
+        stopifnot(all(v == 1:2))
+      } else {
+        v <- lapply(x, FUN = function(f) tryCatch(value(f), error = identity))
+        stopifnot(all(sapply(v, FUN = inherits, "error")))
+      }
     }
   } # for (globals ...)
 

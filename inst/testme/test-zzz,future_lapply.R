@@ -3,7 +3,6 @@ library(future.batchtools)
 
 if (requireNamespace("future.apply", quietly = TRUE)) {
   future_lapply <- future.apply::future_lapply
-  library(listenv)
 
   ## Setup all strategies including custom once for testing on HPC environments
   print(all_strategies())
@@ -109,34 +108,36 @@ if (requireNamespace("future.apply", quietly = TRUE)) {
   }
   
   
-  message("- future_lapply(x, FUN = listenv::listenv, ...) ...")
-  
-  x <- list()
-  
-  y <- listenv()
-  y$A <- 3L
-  x$a <- y
-  
-  y <- listenv()
-  y$A <- 3L
-  y$B <- c("hello", b = 1:100)
-  x$b <- y
-  
-  print(x)
-  
-  y0 <- lapply(x, FUN = listenv::mapping)
-  str(list(y0 = y0))
-  
-  for (strategy in strategies) {
-    mprintf("- plan('%s') ...\n", strategy)
-    plan(strategy)
-    if (nbrOfWorkers() > 2) plan(strategy, workers = 2L)
-    stopifnot(nbrOfWorkers() < Inf)
+  if (requireNamespace("listenv", quietly = TRUE)) {
+    message("- future_lapply(x, FUN = listenv::listenv, ...) ...")
     
-    for (scheduling in list(FALSE, TRUE)) {
-      y <- future_lapply(x, FUN = listenv::mapping, future.scheduling = scheduling)
-      str(list(y = y))
-      stopifnot(identical(y, y0))
+    x <- list()
+    
+    y <- listenv::listenv()
+    y$A <- 3L
+    x$a <- y
+    
+    y <- listenv::listenv()
+    y$A <- 3L
+    y$B <- c("hello", b = 1:100)
+    x$b <- y
+    
+    print(x)
+    
+    y0 <- lapply(x, FUN = listenv::mapping)
+    str(list(y0 = y0))
+    
+    for (strategy in strategies) {
+      mprintf("- plan('%s') ...\n", strategy)
+      plan(strategy)
+      if (nbrOfWorkers() > 2) plan(strategy, workers = 2L)
+      stopifnot(nbrOfWorkers() < Inf)
+      
+      for (scheduling in list(FALSE, TRUE)) {
+        y <- future_lapply(x, FUN = listenv::mapping, future.scheduling = scheduling)
+        str(list(y = y))
+        stopifnot(identical(y, y0))
+      }
     }
   }
   

@@ -1,5 +1,4 @@
 library(future.batchtools)
-library(listenv)
 
 strategies <- c("batchtools_interactive", "batchtools_local")
 
