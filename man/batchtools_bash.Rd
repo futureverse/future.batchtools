@@ -176,8 +176,8 @@ exec > <\%= log.file \%> 2>&1
 <\% if (length(envs) > 0) \{
   writeLines(c(
     sprintf("echo 'Setting environment variables: [n=\%d]'", length(envs)),
-    sprintf("echo ' - \%s=\%s'", names(envs), shQuote(envs)),
-    sprintf("export \%s=\%s", names(envs), shQuote(envs))
+    sprintf("echo \%s", shQuote(sprintf(" - \%s=\%s", names(envs), shQuote(envs, type = "sh")), type = "sh")),
+    sprintf("export \%s=\%s", names(envs), shQuote(envs, type = "sh"))
   ))
 \} \%>
 

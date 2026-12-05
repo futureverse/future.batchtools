@@ -73,7 +73,7 @@ trap 'echo "ERROR: future.batchtools job script failed on line $LINENO" >&2; exi
 <% if (length(job_declarations) > 0) {
   writeLines(c(
     "echo 'Job submission declarations:'",
-    sprintf("echo '%s'", job_declarations),
+    sprintf("echo %s", shQuote(job_declarations, type = "sh")),
     "echo"
   ))
 } %>

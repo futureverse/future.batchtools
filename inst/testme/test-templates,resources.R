@@ -42,6 +42,42 @@ for (name in templates) {
   stopifnot(identical(script2, script1))
 }
 
+## Shell-quoting of 'envs' and 'asis' with special characters
+message("- Shell-quoting of 'envs' and 'asis' in all built-in templates")
+tricky_resources <- list(
+  envs = c(
+    FOO = "hello (world)",
+    BAR = "a'b; $(echo INJECTED)",
+    BAZ = "~/R/rocker-%p-library/%v"
+  ),
+  asis = c(
+    "-R 'span[hosts=1]'",
+    "--comment=\"a $b `c`\""
+  )
+)
+for (name in templates) {
+  message(sprintf("  * Template %s", sQuote(name)))
+  file <- system.file("templates", sprintf("%s.tmpl", name), package = "future.batchtools", mustWork = TRUE)
+  text <- batchtools::cfReadBrewTemplate(file)
+  jc <- batchtools::makeJobCollection(1L, resources = tricky_resources, reg = reg)
+  script_file <- batchtools::cfBrewTemplate(reg, text = text, jc = jc)
+  future.batchtools:::validate_job_script(script_file)
+}
+
+bin <- Sys.which("bash")
+if (utils::file_test("-f", bin) && .Platform[["OS.type"]] != "windows") {
+  message("- End-to-end 'batchtools_bash' with special characters in 'envs'")
+  rscript <- file.path(R.home("bin"), "Rscript")
+  oplan <- plan(future.batchtools::batchtools_bash, resources = list(
+    rscript = rscript,
+    envs = tricky_resources[["envs"]]
+  ))
+  on.exit(plan(oplan), add = TRUE)
+  res <- value(future(Sys.getenv(c("FOO", "BAR", "BAZ"))))
+  stopifnot(identical(res, tricky_resources[["envs"]]))
+  plan(oplan)
+}
+
 batchtools::removeRegistry(wait = 0, reg = reg)
 
 message("*** Built-in templates do not modify the job's resources ... DONE")

@@ -191,7 +191,7 @@ trap 'echo "ERROR: future.batchtools job script failed on line $LINENO" >&2; exi
 <\% if (length(job_declarations) > 0) \{
   writeLines(c(
     "echo 'Job submission declarations:'",
-    sprintf("echo '\%s'", job_declarations),
+    sprintf("echo \%s", shQuote(job_declarations, type = "sh")),
     "echo"
   ))
 \} \%>
@@ -220,8 +220,8 @@ fi
 <\% if (length(envs) > 0) \{
   writeLines(c(
     sprintf("echo 'Setting environment variables: [n=\%d]'", length(envs)),
-    sprintf("echo ' - \%s=\%s'", names(envs), shQuote(envs)),
-    sprintf("export \%s=\%s", names(envs), shQuote(envs))
+    sprintf("echo \%s", shQuote(sprintf(" - \%s=\%s", names(envs), shQuote(envs, type = "sh")), type = "sh")),
+    sprintf("export \%s=\%s", names(envs), shQuote(envs, type = "sh"))
   ))
 \} \%>
 

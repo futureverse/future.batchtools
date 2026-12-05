@@ -2,6 +2,11 @@
 
 ## Bug Fixes
 
+ * The built-in job-script templates could produce Bash syntax errors
+   or unquoted shell expressions when echoing `resources[["envs"]]`
+   values or `resources[["asis"]]` directives containing single quotes
+   or shell metacharacters.
+
  * `result()` on a canceled and interrupted `BatchtoolsFuture`
    signaled a `FutureInterruptError` instead of a
    `FutureCanceledError`.
