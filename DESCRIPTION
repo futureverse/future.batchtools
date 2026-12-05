@@ -26,17 +26,19 @@ Authors@R: c(person("Henrik", "Bengtsson",
                     role = c("ctb", "cph"),
                     comment = c("Code adapted from the 'batchtools' package",
                                 ORCID = "0000-0001-6002-6980")))
-Description: Implementation of the Future API <doi:10.32614/RJ-2021-048> on
-    top of the 'batchtools' package. The backend is fully compliant with the
-    Future API, as validated by the 'future.tests' conformance test suite,
+Description: Implementation of the Future API (Bengtsson, 2021,
+    <doi:10.32614/RJ-2021-048>) on top of the 'batchtools' package (Lang et
+    al., 2017, <doi:10.21105/joss.00135>). The backend is fully compliant
+    with the Future API, as validated by the 'future.tests' conformance test
+    suite (Bengtsson, 2026, <doi:10.32614/CRAN.package.future.tests>),
     meaning that code using futures gives identical results and behaves the
     same regardless of which future backend is used. Futures are resolved on
     the local machine, on an ad-hoc cluster of machines, or via job
     schedulers on high-performance compute ('HPC') clusters, such as
     'Slurm', 'SGE', 'LSF', 'OpenLava', and 'TORQUE' / 'PBS'. A common use is
     to parallelize existing map-reduce calls via the 'futurize' package
-    <doi:10.48550/arXiv.2601.17578>, e.g.
-    'plan(future.batchtools::batchtools_slurm)' followed by
+    (Bengtsson, 2026, <doi:10.48550/arXiv.2601.17578>), e.g.
+    plan(future.batchtools::batchtools_slurm) followed by
     'lapply(xs, fcn) |> futurize()' or 'purrr::map(xs, fcn) |> futurize()'.
 License: LGPL (>= 3)
 Copyright: file inst/COPYRIGHTS
