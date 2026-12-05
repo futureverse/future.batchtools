@@ -186,7 +186,7 @@ update_package_option <- function(name, mode = "character", default = NULL, spli
 update_package_options <- function(debug = FALSE) {
   update_package_option("future.cache.path", mode = "character", debug = debug)
 
-  update_package_option("future.delete", mode = "character", debug = debug)
+  update_package_option("future.delete", mode = "logical", debug = debug)
   update_package_option("future.batchtools.delete", mode = "character", debug = debug)
   value <- getOption("future.batchtools.delete")
   if (is.null(value)) {
