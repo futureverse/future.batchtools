@@ -244,8 +244,8 @@ echo "Calling 'batchtools::doJobCollection()' ..."
 echo "- job name: '<\%= job.name \%>'"
 echo "- job log file: '<\%= log.file \%>'"
 echo "- job uri: '<\%= uri \%>'"
-<\%= rscript_call \%> -e 'batchtools::doJobCollection("<\%= uri \%>")'
-res=$?
+res=0
+<\%= rscript_call \%> -e 'batchtools::doJobCollection("<\%= uri \%>")' || res=$?
 echo " - exit code: $\{res\}"
 echo "Calling 'batchtools::doJobCollection()' ... done"
 echo

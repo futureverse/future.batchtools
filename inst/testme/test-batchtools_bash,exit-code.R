@@ -54,6 +54,20 @@ if (utils::file_test("-f", bin) && .Platform[["OS.type"]] != "windows") {
   rscript <- file.path(R.home("bin"), "Rscript")
   plan(future.batchtools::batchtools_bash, resources = list(rscript = rscript))
   stopifnot(value(future(42L)) == 42L)
+
+  message("- Built-in template relays Rscript exit code and runs shutdown")
+  plan(future.batchtools::batchtools_bash, resources = list(
+    rscript = rscript,
+    shutdown = "echo 'SHUTDOWN_MARKER_OK'"
+  ))
+  res <- tryCatch(future(q(save = "no", status = 42L)), error = identity)
+  print(res)
+  stopifnot(
+    inherits(res, "FutureLaunchError"),
+    grepl("exited with status 42", conditionMessage(res)),
+    grepl("exit code: 42", conditionMessage(res)),
+    grepl("SHUTDOWN_MARKER_OK", conditionMessage(res))
+  )
 } else {
   message("Skipping: 'bash' is not available")
 }

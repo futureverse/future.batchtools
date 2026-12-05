@@ -113,8 +113,8 @@ echo "Rscript -e 'batchtools::doJobCollection()' ..."
 echo "- job name: '<%= job.name %>'"
 echo "- job log file: '<%= log.file %>'"
 echo "- job uri: '<%= uri %>'"
-Rscript -e 'batchtools::doJobCollection("<%= uri %>")'
-res=$?
+res=0
+Rscript -e 'batchtools::doJobCollection("<%= uri %>")' || res=$?
 echo " - exit code: ${res}"
 echo "Rscript -e 'batchtools::doJobCollection()' ... done"
 echo

@@ -2,6 +2,12 @@
 
 ## Bug Fixes
 
+ * In the built-in job-script templates, a non-zero exit status from
+   `Rscript` running `batchtools::doJobCollection()` triggered
+   `set -e` and the `ERR` trap immediately, preventing the actual exit
+   code from being relayed and skipping job summaries and
+   `resources[["shutdown"]]`.
+
  * The built-in job-script templates could produce Bash syntax errors
    or unquoted shell expressions when echoing `resources[["envs"]]`
    values or `resources[["asis"]]` directives containing single quotes
