@@ -2,6 +2,10 @@
 
 ## Bug Fixes
 
+ * `BatchtoolsBashFutureBackend()` (used by `plan(batchtools_bash)`)
+   dropped its `fs.latency` argument, causing it to default to `65.0`
+   instead of `0.0` and to ignore user-supplied `fs.latency` values.
+
  * Deleting (or garbage collecting) an uncollected `BatchtoolsFuture`
    that had failed, expired, or been canceled aborted inside
    `result()` before unregistering the future from the backend and

@@ -15,6 +15,7 @@ BatchtoolsBashFutureBackend <- function(..., template = "bash", fs.latency = 0.0
   core <- BatchtoolsTemplateFutureBackend(
     ...,
     template = template,
+    fs.latency = fs.latency,
     workers = 1L,
     type = "bash",
     makeClusterFunctions = makeClusterFunctionsBash
