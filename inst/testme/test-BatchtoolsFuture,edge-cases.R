@@ -216,6 +216,38 @@ res <- tryCatch(delete(f), warning = identity)
 stopifnot(inherits(res, "warning"))
 remove_registry(f)
 
+message("- delete() on uncollected expired future unregisters and respects 'delete'")
+for (mode in c("always", "on-success")) {
+  plan(future.batchtools::batchtools_custom, cluster.functions = fake_cluster_functions("Expire", running = FALSE))
+  backend <- plan("backend")
+  f <- future(42L)
+  f[["delete"]] <- mode
+  path <- f[["config"]][["reg"]][["file.dir"]]
+  stopifnot(
+    resolved(f),
+    is.null(f[["result"]]),
+    nrow(listFutures(backend)) == 1L
+  )
+  if (mode == "always") {
+    ok <- suppressWarnings(delete(f))
+    stopifnot(
+      isTRUE(ok),
+      !file_test("-d", path)
+    )
+  } else {
+    ok <- suppressWarnings(delete(f))
+    stopifnot(
+      identical(ok, FALSE),
+      file_test("-d", path)
+    )
+    remove_registry(f)
+  }
+  stopifnot(
+    inherits(f[["result"]], "FutureInterruptError"),
+    nrow(listFutures(backend)) == 0L
+  )
+}
+
 
 message("- Debug output")
 options(future.debug = TRUE, future.batchtools.output = TRUE)

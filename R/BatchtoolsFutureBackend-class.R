@@ -1227,7 +1227,7 @@ delete.BatchtoolsFuture <- function(future,
   ## the internal batchtools registry
   result <- future[["result"]]
   if (is.null(result)) {
-    result <- result(future, cleanup = FALSE)
+    result <- tryCatch(result(future, cleanup = FALSE), FutureError = identity)
   }
 
   ## Free up worker
@@ -1245,6 +1245,8 @@ delete.BatchtoolsFuture <- function(future,
     res <- future$result
     if (inherits(res, "FutureResult")) {
       if (result_has_errors(res)) status <- unique(c("error", status))
+    } else if (inherits(res, "FutureError")) {
+      status <- unique(c("error", status))
     }
     if (debug) {
       mdebugf("delete(): status(<future>) = %s",

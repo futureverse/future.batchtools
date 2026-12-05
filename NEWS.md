@@ -2,6 +2,13 @@
 
 ## Bug Fixes
 
+ * Deleting (or garbage collecting) an uncollected `BatchtoolsFuture`
+   that had failed, expired, or been canceled aborted inside
+   `result()` before unregistering the future from the backend and
+   before cleaning up its **batchtools** registry folder (even with
+   `delete = "always"`), leaking both the worker slot and the registry
+   directory.
+
  * In the built-in job-script templates, a non-zero exit status from
    `Rscript` running `batchtools::doJobCollection()` triggered
    `set -e` and the `ERR` trap immediately, preventing the actual exit
