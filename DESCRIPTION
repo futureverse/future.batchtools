@@ -2,7 +2,7 @@ Package: future.batchtools
 Version: 0.32.0-9004
 Depends:
     R (>= 3.2.0),
-    future (>= 1.82.0)
+    future (>= 1.83.0)
 Imports:
     parallelly,
     batchtools (>= 0.9.17),
