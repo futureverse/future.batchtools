@@ -30,14 +30,17 @@
   ## (b) Remove batchtools root directory if only a set
   ##     of known files exists, i.e. not any directories etc.
   path <- future_cache_path(create = FALSE)
+  if (!file_test("-d", path)) return()
   ## Only known files left?
-  files <- dir(path = path)
+  files <- dir(path = path, all.files = TRUE, no.. = TRUE)
   known_files <- c("sessioninfo.txt")
   if (all(files %in% known_files)) {
     for (file in known_files) {
       pathname_tmp <- file.path(path, file)
       if (file_test("-f", pathname_tmp)) try(file.remove(pathname_tmp))
     }
-    try(unlink(path, recursive = FALSE, force = TRUE), silent = TRUE)
+    if (length(dir(path = path, all.files = TRUE, no.. = TRUE)) == 0L) {
+      try(unlink(path, recursive = TRUE, force = TRUE), silent = TRUE)
+    }
   }
 }

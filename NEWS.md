@@ -2,6 +2,9 @@
 
 ## Bug Fixes
 
+ * Unloading the **future.batchtools** package failed to remove the
+   now-empty session cache directory (e.g. `.future/<session>/`).
+
  * `BatchtoolsBashFutureBackend()` (used by `plan(batchtools_bash)`)
    dropped its `fs.latency` argument, causing it to default to `65.0`
    instead of `0.0` and to ignore user-supplied `fs.latency` values.
