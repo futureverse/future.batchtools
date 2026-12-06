@@ -536,6 +536,8 @@ is_valid_batch_id <- function(batch_id) {
 
 #' @importFrom batchtools getStatus
 status <- function(future, ...) {
+  status <- NA_character_
+
   debug <- isTRUE(getOption("future.debug"))
   if (debug) {
     mdebugf_push("status() for %s ...", class(future)[1])
@@ -566,22 +568,26 @@ status <- function(future, ...) {
 
   ## Known to be in its final state?
   if (getOption("future.batchtools.status.cache", TRUE)) {
-    status <- future$.status
-    if (identical(status, c("defined", "finished", "started", "submitted"))) {
+    cached <- future$.status
+    if (identical(cached, c("defined", "finished", "started", "submitted"))) {
+      status <- cached
       return(status)
     }
   }
 
   config <- future$config
   reg <- config$reg
-  if (!inherits(reg, "Registry")) return(NA_character_)
+  if (!inherits(reg, "Registry")) return(status)
   ## Closed and deleted?
-  if (!file_test("-d", reg$file.dir)) return(NA_character_)
+  if (!file_test("-d", reg$file.dir)) return(status)
 
   ## The job ID is not set if the future was interrupted while
   ## being launched and before batchtools::batchMap() completed
   jobid <- config$jobid
-  if (length(jobid) == 0L || anyNA(jobid)) return("not submitted")
+  if (length(jobid) == 0L || anyNA(jobid)) {
+    status <- "not submitted"
+    return(status)
+  }
 
   ## Optionally filter by the scheduler's job ID, if it exists
   batch_id <- reg[["status"]][["batch.id"]]
