@@ -61,7 +61,6 @@ BatchtoolsTemplateFutureBackend <- function(type, scheduler.latency = 1.0, fs.la
     is.numeric(workers),
     length(workers) == 1L,
     !is.na(workers),
-    is.finite(workers),
     workers >= 1
   )
 

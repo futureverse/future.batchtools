@@ -27,8 +27,18 @@ plan(future.batchtools::batchtools_slurm, workers = function() 3L)
 n <- nbrOfWorkers()
 stopifnot(n == 3L)
 
+message("- Template backend with infinite 'workers'")
+plan(future.batchtools::batchtools_slurm, workers = +Inf)
+stopifnot(is.infinite(nbrOfWorkers()), is.infinite(nbrOfFreeWorkers()))
+
+options(future.batchtools.workers = +Inf)
+plan(sequential)  ## force the batchtools backend to be re-created
+plan(future.batchtools::batchtools_slurm)
+stopifnot(is.infinite(nbrOfWorkers()), is.infinite(nbrOfFreeWorkers()))
+options(future.batchtools.workers = NULL)
+
 message("- Template backend with invalid 'workers'")
-for (workers in list(0, Inf, NA_real_, c(2, 3), "a")) {
+for (workers in list(0, -Inf, NA_real_, c(2, 3), "a")) {
   res <- tryCatch({
     plan(future.batchtools::batchtools_slurm, workers = workers)
   }, error = identity)
