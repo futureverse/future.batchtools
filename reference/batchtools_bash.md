@@ -132,7 +132,7 @@ and comprises:
     trap 'echo "ERROR: future.batchtools job script failed on line $LINENO" >&2; exit 1' ERR
 
     ## Redirect stdout and stderr to the batchtools log file
-    exec > <%= log.file %> 2>&1
+    exec > <%= shQuote(log.file, type = "sh") %> 2>&1
 
     <%
       ## Work on a copy of 'resources', because this template is evaluated
@@ -201,8 +201,8 @@ and comprises:
     <% if (length(envs) > 0) {
       writeLines(c(
         sprintf("echo 'Setting environment variables: [n=%d]'", length(envs)),
-        sprintf("echo ' - %s=%s'", names(envs), shQuote(envs)),
-        sprintf("export %s=%s", names(envs), shQuote(envs))
+        sprintf("echo %s", shQuote(sprintf(" - %s=%s", names(envs), shQuote(envs, type = "sh")), type = "sh")),
+        sprintf("export %s=%s", names(envs), shQuote(envs, type = "sh"))
       ))
     } %>
 
@@ -233,8 +233,8 @@ and comprises:
     echo "- job name: '<%= job.name %>'"
     echo "- job log file: '<%= log.file %>'"
     echo "- job uri: '<%= uri %>'"
-    <%= rscript_call %> -e 'batchtools::doJobCollection("<%= uri %>")'
-    res=$?
+    res=0
+    <%= rscript_call %> -e 'batchtools::doJobCollection("<%= uri %>")' || res=$?
     echo " - exit code: ${res}"
     echo "Calling 'batchtools::doJobCollection()' ... done"
     echo

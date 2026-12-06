@@ -24,5 +24,5 @@ find_template_file(template)
 ``` r
 pathname <- find_template_file("sge")
 print(pathname)
-#> [1] "/tmp/hb/RtmpYvTctl/temp_libpath2559a067eee0b5/future.batchtools/templates/sge.tmpl"
+#> [1] "/tmp/hb/Rtmp1KaOtl/temp_libpath38ecd87cd60f84/future.batchtools/templates/sge.tmpl"
 ```

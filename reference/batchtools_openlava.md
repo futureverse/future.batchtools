@@ -188,9 +188,9 @@ and comprises:
       job_declarations <- job_resources[["asis"]]
       job_resources[["asis"]] <- NULL
 
-      ## Remaining resources are assumed to be of type '<key>=<value>'
+      ## Remaining resources are assumed to be of type '-<key> <value>'
       opts <- unlist(job_resources, use.names = TRUE)
-      opts <- sprintf("%s=%s", names(opts), opts)
+      opts <- sprintf("%s %s", names(opts), opts)
       job_declarations <- sprintf("#BSUB %s", c(job_declarations, sprintf("-%s", opts)))
       writeLines(job_declarations)
     %>
@@ -204,7 +204,7 @@ and comprises:
     <% if (length(job_declarations) > 0) {
       writeLines(c(
         "echo 'Job submission declarations:'",
-        sprintf("echo '%s'", job_declarations),
+        sprintf("echo %s", shQuote(job_declarations, type = "sh")),
         "echo"
       ))
     } %>
@@ -233,8 +233,8 @@ and comprises:
     <% if (length(envs) > 0) {
       writeLines(c(
         sprintf("echo 'Setting environment variables: [n=%d]'", length(envs)),
-        sprintf("echo ' - %s=%s'", names(envs), shQuote(envs)),
-        sprintf("export %s=%s", names(envs), shQuote(envs))
+        sprintf("echo %s", shQuote(sprintf(" - %s=%s", names(envs), shQuote(envs, type = "sh")), type = "sh")),
+        sprintf("export %s=%s", names(envs), shQuote(envs, type = "sh"))
       ))
     } %>
 
@@ -264,8 +264,8 @@ and comprises:
     echo "- job name: '<%= job.name %>'"
     echo "- job log file: '<%= log.file %>'"
     echo "- job uri: '<%= uri %>'"
-    <%= rscript_call %> -e 'batchtools::doJobCollection("<%= uri %>")'
-    res=$?
+    res=0
+    <%= rscript_call %> -e 'batchtools::doJobCollection("<%= uri %>")' || res=$?
     echo " - exit code: ${res}"
     echo "Calling 'batchtools::doJobCollection()' ... done"
     echo

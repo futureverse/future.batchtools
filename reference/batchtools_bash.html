@@ -17,7 +17,7 @@ Please see the source code, for details."><!-- Global site tag (gtag.js) - Googl
 
     <a class="navbar-brand me-2" href="../index.html">future.batchtools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.0-9003</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.0-9021</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -189,7 +189,7 @@ installed on the current machine and the <code>timeout</code> command is availab
 <span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="bu">trap</span> <span class="st">'echo "ERROR: future.batchtools job script failed on line $LINENO" &gt;&amp;2; exit 1'</span> ERR</span>
 <span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a></span>
 <span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">## Redirect stdout and stderr to the batchtools log file</span></span>
-<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="bu">exec</span> <span class="op">&gt;</span> <span class="op">&lt;</span>%= log.file %<span class="op">&gt;</span> 2<span class="op">&gt;&amp;</span><span class="dv">1</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="bu">exec</span> <span class="op">&gt;</span> <span class="op">&lt;</span>%= shQuote<span class="er">(</span><span class="ex">log.file,</span> type = <span class="st">"sh"</span><span class="kw">)</span> <span class="ex">%</span><span class="op">&gt;</span> 2<span class="op">&gt;&amp;</span><span class="dv">1</span></span>
 <span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a></span>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="op">&lt;</span>%</span>
 <span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>  <span class="co">## Work on a copy of 'resources', because this template is evaluated</span></span>
@@ -258,8 +258,8 @@ installed on the current machine and the <code>timeout</code> command is availab
 <span id="cb1-81"><a href="#cb1-81" tabindex="-1"></a><span class="op">&lt;</span>% <span class="cf">if</span> <span class="kw">(</span><span class="ex">length</span><span class="er">(</span><span class="ex">envs</span><span class="kw">)</span> <span class="op">&gt;</span> 0<span class="kw">)</span> <span class="kw">{</span></span>
 <span id="cb1-82"><a href="#cb1-82" tabindex="-1"></a>  <span class="ex">writeLines</span><span class="er">(</span><span class="ex">c</span><span class="er">(</span></span>
 <span id="cb1-83"><a href="#cb1-83" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo 'Setting environment variables: [n=%d]'"</span><span class="ex">,</span> length<span class="er">(</span><span class="ex">envs</span><span class="kw">))</span><span class="ex">,</span></span>
-<span id="cb1-84"><a href="#cb1-84" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo ' - %s=%s'"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs</span><span class="kw">))</span><span class="ex">,</span></span>
-<span id="cb1-85"><a href="#cb1-85" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"export %s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs</span><span class="kw">))</span></span>
+<span id="cb1-84"><a href="#cb1-84" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo %s"</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">sprintf</span><span class="er">(</span><span class="st">" - %s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs,</span> type = <span class="st">"sh"</span><span class="kw">))</span><span class="ex">,</span> type = <span class="st">"sh"</span><span class="kw">))</span><span class="ex">,</span></span>
+<span id="cb1-85"><a href="#cb1-85" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"export %s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs,</span> type = <span class="st">"sh"</span><span class="kw">))</span></span>
 <span id="cb1-86"><a href="#cb1-86" tabindex="-1"></a>  <span class="kw">))</span></span>
 <span id="cb1-87"><a href="#cb1-87" tabindex="-1"></a><span class="kw">}</span> <span class="ex">%</span><span class="op">&gt;</span></span>
 <span id="cb1-88"><a href="#cb1-88" tabindex="-1"></a></span>
@@ -290,8 +290,8 @@ installed on the current machine and the <code>timeout</code> command is availab
 <span id="cb1-113"><a href="#cb1-113" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"- job name: '&lt;%= job.name %&gt;'"</span></span>
 <span id="cb1-114"><a href="#cb1-114" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"- job log file: '&lt;%= log.file %&gt;'"</span></span>
 <span id="cb1-115"><a href="#cb1-115" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"- job uri: '&lt;%= uri %&gt;'"</span></span>
-<span id="cb1-116"><a href="#cb1-116" tabindex="-1"></a><span class="op">&lt;</span>%= <span class="ex">rscript_call</span> %<span class="op">&gt;</span> -e <span class="st">'batchtools::doJobCollection("&lt;%= uri %&gt;")'</span></span>
-<span id="cb1-117"><a href="#cb1-117" tabindex="-1"></a><span class="va">res</span><span class="op">=</span><span class="va">$?</span></span>
+<span id="cb1-116"><a href="#cb1-116" tabindex="-1"></a><span class="va">res</span><span class="op">=</span>0</span>
+<span id="cb1-117"><a href="#cb1-117" tabindex="-1"></a><span class="op">&lt;</span>%= <span class="ex">rscript_call</span> %<span class="op">&gt;</span> -e <span class="st">'batchtools::doJobCollection("&lt;%= uri %&gt;")'</span> <span class="kw">||</span> <span class="va">res</span><span class="op">=</span><span class="va">$?</span></span>
 <span id="cb1-118"><a href="#cb1-118" tabindex="-1"></a><span class="bu">echo</span> <span class="st">" - exit code: </span><span class="va">${res}</span><span class="st">"</span></span>
 <span id="cb1-119"><a href="#cb1-119" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Calling 'batchtools::doJobCollection()' ... done"</span></span>
 <span id="cb1-120"><a href="#cb1-120" tabindex="-1"></a><span class="bu">echo</span></span>

@@ -5,6 +5,46 @@
 ### Bug Fixes
 
 - [`result()`](https://future.futureverse.org/reference/result.html) on
+  a canceled `batchtools` future whose worker still produced a
+  `FutureResult` (e.g. `cancel(f, interrupt = FALSE)` or after already
+  collecting the result) returned the `FutureResult` instead of
+  signaling a `FutureCanceledError`.
+
+- `batchtools_bash` failed when the job script or log file path
+  contained spaces (e.g. via working directory or `future.cache.path`).
+
+- The built-in LSF and OpenLava job-script templates formatted resource
+  declarations as `#BSUB -<key>=<value>` instead of
+  `#BSUB -<key> <value>`.
+
+- Unloading the **future.batchtools** package failed to remove the
+  now-empty session cache directory (e.g. `.future/<session>/`).
+
+- [`BatchtoolsBashFutureBackend()`](https://future.batchtools.futureverse.org/reference/BatchtoolsFutureBackend.md)
+  (used by `plan(batchtools_bash)`) dropped its `fs.latency` argument,
+  causing it to default to `65.0` instead of `0.0` and to ignore
+  user-supplied `fs.latency` values.
+
+- Deleting (or garbage collecting) an uncollected `BatchtoolsFuture`
+  that had failed, expired, or been canceled aborted inside
+  [`result()`](https://future.futureverse.org/reference/result.html)
+  before unregistering the future from the backend and before cleaning
+  up its **batchtools** registry folder (even with `delete = "always"`),
+  leaking both the worker slot and the registry directory.
+
+- In the built-in job-script templates, a non-zero exit status from
+  `Rscript` running
+  [`batchtools::doJobCollection()`](https://batchtools.mlr-org.com/reference/doJobCollection.html)
+  triggered `set -e` and the `ERR` trap immediately, preventing the
+  actual exit code from being relayed and skipping job summaries and
+  `resources[["shutdown"]]`.
+
+- The built-in job-script templates could produce Bash syntax errors or
+  unquoted shell expressions when echoing `resources[["envs"]]` values
+  or `resources[["asis"]]` directives containing single quotes or shell
+  metacharacters.
+
+- [`result()`](https://future.futureverse.org/reference/result.html) on
   a canceled and interrupted `BatchtoolsFuture` signaled a
   `FutureInterruptError` instead of a `FutureCanceledError`.
 

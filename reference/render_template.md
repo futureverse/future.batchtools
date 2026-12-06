@@ -48,9 +48,9 @@ cat(script)
 #> # Author: Henrik Bengtsson
 #> ######################################################################
 #> ## Job name
-#> #SBATCH --job-name=job03b5fdded70b529158bdc77e47e71e7b
+#> #SBATCH --job-name=job744515772496cf337d0ec2a73ac11106
 #> ## Direct streams to logfile
-#> #SBATCH --output=/tmp/hb/RtmpQdfBkb/future.batchtools_template_255a404a22ea49/logs/job03b5fdded70b529158bdc77e47e71e7b.log
+#> #SBATCH --output=/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/logs/job744515772496cf337d0ec2a73ac11106.log
 #> ## Resources needed
 #> #SBATCH --time=00:05:00
 #> #SBATCH --mem=200M
@@ -88,11 +88,11 @@ cat(script)
 #> echo
 #> ## Launch R and evaluate the batchtools R job
 #> echo "Calling 'batchtools::doJobCollection()' ..."
-#> echo "- job name: 'job03b5fdded70b529158bdc77e47e71e7b'"
-#> echo "- job log file: '/tmp/hb/RtmpQdfBkb/future.batchtools_template_255a404a22ea49/logs/job03b5fdded70b529158bdc77e47e71e7b.log'"
-#> echo "- job uri: '/tmp/hb/RtmpQdfBkb/future.batchtools_template_255a404a22ea49/jobs/job03b5fdded70b529158bdc77e47e71e7b.rds'"
-#> Rscript -e 'batchtools::doJobCollection("/tmp/hb/RtmpQdfBkb/future.batchtools_template_255a404a22ea49/jobs/job03b5fdded70b529158bdc77e47e71e7b.rds")'
-#> res=$?
+#> echo "- job name: 'job744515772496cf337d0ec2a73ac11106'"
+#> echo "- job log file: '/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/logs/job744515772496cf337d0ec2a73ac11106.log'"
+#> echo "- job uri: '/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/jobs/job744515772496cf337d0ec2a73ac11106.rds'"
+#> res=0
+#> Rscript -e 'batchtools::doJobCollection("/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/jobs/job744515772496cf337d0ec2a73ac11106.rds")' || res=$?
 #> echo " - exit code: ${res}"
 #> echo "Calling 'batchtools::doJobCollection()' ... done"
 #> echo

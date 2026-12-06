@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">future.batchtools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.0-9003</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.0-9021</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,15 @@
 <h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled and interrupted <code>BatchtoolsFuture</code> signaled a <code>FutureInterruptError</code> instead of a <code>FutureCanceledError</code>.</p></li>
+<ul><li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled <code>batchtools</code> future whose worker still produced a <code>FutureResult</code> (e.g. <code>cancel(f, interrupt = FALSE)</code> or after already collecting the result) returned the <code>FutureResult</code> instead of signaling a <code>FutureCanceledError</code>.</p></li>
+<li><p><code>batchtools_bash</code> failed when the job script or log file path contained spaces (e.g. via working directory or <code>future.cache.path</code>).</p></li>
+<li><p>The built-in LSF and OpenLava job-script templates formatted resource declarations as <code>#BSUB -&lt;key&gt;=&lt;value&gt;</code> instead of <code>#BSUB -&lt;key&gt; &lt;value&gt;</code>.</p></li>
+<li><p>Unloading the <strong>future.batchtools</strong> package failed to remove the now-empty session cache directory (e.g. <code>.future/&lt;session&gt;/</code>).</p></li>
+<li><p><code><a href="../reference/BatchtoolsFutureBackend.html">BatchtoolsBashFutureBackend()</a></code> (used by <code>plan(batchtools_bash)</code>) dropped its <code>fs.latency</code> argument, causing it to default to <code>65.0</code> instead of <code>0.0</code> and to ignore user-supplied <code>fs.latency</code> values.</p></li>
+<li><p>Deleting (or garbage collecting) an uncollected <code>BatchtoolsFuture</code> that had failed, expired, or been canceled aborted inside <code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> before unregistering the future from the backend and before cleaning up its <strong>batchtools</strong> registry folder (even with <code>delete = "always"</code>), leaking both the worker slot and the registry directory.</p></li>
+<li><p>In the built-in job-script templates, a non-zero exit status from <code>Rscript</code> running <code><a href="https://batchtools.mlr-org.com/reference/doJobCollection.html" class="external-link">batchtools::doJobCollection()</a></code> triggered <code>set -e</code> and the <code>ERR</code> trap immediately, preventing the actual exit code from being relayed and skipping job summaries and <code>resources[["shutdown"]]</code>.</p></li>
+<li><p>The built-in job-script templates could produce Bash syntax errors or unquoted shell expressions when echoing <code>resources[["envs"]]</code> values or <code>resources[["asis"]]</code> directives containing single quotes or shell metacharacters.</p></li>
+<li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled and interrupted <code>BatchtoolsFuture</code> signaled a <code>FutureInterruptError</code> instead of a <code>FutureCanceledError</code>.</p></li>
 <li><p>When a <strong>batchtools</strong> job ended in status <code>"error"</code> (e.g. failing to load a package specified via <code>packages</code>), <code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> signaled a <code>BatchtoolsFutureError</code> without recording the error, updating the future’s state to <code>"failed"</code>, or unregistering the future from the backend. This left the future stuck in state <code>"running"</code>, occupying a worker slot and causing subsequent launches to fail with <code>Cannot reset a running future</code>.</p></li>
 </ul></div>
 </div>

@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">future.batchtools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.0-9003</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.0-9021</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -241,9 +241,9 @@ machine.</p>
 <span id="cb1-57"><a href="#cb1-57" tabindex="-1"></a>  <span class="ex">job_declarations</span> <span class="op">&lt;</span>- job_resources[<span class="pp">[</span><span class="st">"asis"</span><span class="pp">]</span>]</span>
 <span id="cb1-58"><a href="#cb1-58" tabindex="-1"></a>  <span class="va">job_resources</span><span class="op">[</span>[<span class="st">"asis"</span><span class="op">]</span><span class="ex">]</span> <span class="op">&lt;</span>- NULL</span>
 <span id="cb1-59"><a href="#cb1-59" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" tabindex="-1"></a>  <span class="co">## Remaining resources are assumed to be of type '&lt;key&gt;=&lt;value&gt;'</span></span>
+<span id="cb1-60"><a href="#cb1-60" tabindex="-1"></a>  <span class="co">## Remaining resources are assumed to be of type '-&lt;key&gt; &lt;value&gt;'</span></span>
 <span id="cb1-61"><a href="#cb1-61" tabindex="-1"></a>  <span class="ex">opts</span> <span class="op">&lt;</span>- unlist<span class="er">(</span><span class="ex">job_resources,</span> use.names = TRUE<span class="kw">)</span></span>
-<span id="cb1-62"><a href="#cb1-62" tabindex="-1"></a>  <span class="ex">opts</span> <span class="op">&lt;</span>- sprintf<span class="er">(</span><span class="st">"%s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">opts</span><span class="kw">)</span><span class="ex">,</span> opts<span class="kw">)</span></span>
+<span id="cb1-62"><a href="#cb1-62" tabindex="-1"></a>  <span class="ex">opts</span> <span class="op">&lt;</span>- sprintf<span class="er">(</span><span class="st">"%s %s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">opts</span><span class="kw">)</span><span class="ex">,</span> opts<span class="kw">)</span></span>
 <span id="cb1-63"><a href="#cb1-63" tabindex="-1"></a>  <span class="ex">job_declarations</span> <span class="op">&lt;</span>- sprintf<span class="er">(</span><span class="st">"#BSUB %s"</span><span class="ex">,</span> c<span class="er">(</span><span class="ex">job_declarations,</span> sprintf<span class="er">(</span><span class="st">"-%s"</span><span class="ex">,</span> opts<span class="kw">)))</span></span>
 <span id="cb1-64"><a href="#cb1-64" tabindex="-1"></a>  <span class="ex">writeLines</span><span class="er">(</span><span class="ex">job_declarations</span><span class="kw">)</span></span>
 <span id="cb1-65"><a href="#cb1-65" tabindex="-1"></a><span class="ex">%</span><span class="op">&gt;</span></span>
@@ -257,7 +257,7 @@ machine.</p>
 <span id="cb1-73"><a href="#cb1-73" tabindex="-1"></a><span class="op">&lt;</span>% <span class="cf">if</span> <span class="kw">(</span><span class="ex">length</span><span class="er">(</span><span class="ex">job_declarations</span><span class="kw">)</span> <span class="op">&gt;</span> 0<span class="kw">)</span> <span class="kw">{</span></span>
 <span id="cb1-74"><a href="#cb1-74" tabindex="-1"></a>  <span class="ex">writeLines</span><span class="er">(</span><span class="ex">c</span><span class="er">(</span></span>
 <span id="cb1-75"><a href="#cb1-75" tabindex="-1"></a>    <span class="st">"echo 'Job submission declarations:'"</span><span class="ex">,</span></span>
-<span id="cb1-76"><a href="#cb1-76" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo '%s'"</span><span class="ex">,</span> job_declarations<span class="kw">)</span><span class="ex">,</span></span>
+<span id="cb1-76"><a href="#cb1-76" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo %s"</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">job_declarations,</span> type = <span class="st">"sh"</span><span class="kw">))</span><span class="ex">,</span></span>
 <span id="cb1-77"><a href="#cb1-77" tabindex="-1"></a>    <span class="st">"echo"</span></span>
 <span id="cb1-78"><a href="#cb1-78" tabindex="-1"></a>  <span class="kw">))</span></span>
 <span id="cb1-79"><a href="#cb1-79" tabindex="-1"></a><span class="kw">}</span> <span class="ex">%</span><span class="op">&gt;</span></span>
@@ -286,8 +286,8 @@ machine.</p>
 <span id="cb1-102"><a href="#cb1-102" tabindex="-1"></a><span class="op">&lt;</span>% <span class="cf">if</span> <span class="kw">(</span><span class="ex">length</span><span class="er">(</span><span class="ex">envs</span><span class="kw">)</span> <span class="op">&gt;</span> 0<span class="kw">)</span> <span class="kw">{</span></span>
 <span id="cb1-103"><a href="#cb1-103" tabindex="-1"></a>  <span class="ex">writeLines</span><span class="er">(</span><span class="ex">c</span><span class="er">(</span></span>
 <span id="cb1-104"><a href="#cb1-104" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo 'Setting environment variables: [n=%d]'"</span><span class="ex">,</span> length<span class="er">(</span><span class="ex">envs</span><span class="kw">))</span><span class="ex">,</span></span>
-<span id="cb1-105"><a href="#cb1-105" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo ' - %s=%s'"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs</span><span class="kw">))</span><span class="ex">,</span></span>
-<span id="cb1-106"><a href="#cb1-106" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"export %s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs</span><span class="kw">))</span></span>
+<span id="cb1-105"><a href="#cb1-105" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"echo %s"</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">sprintf</span><span class="er">(</span><span class="st">" - %s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs,</span> type = <span class="st">"sh"</span><span class="kw">))</span><span class="ex">,</span> type = <span class="st">"sh"</span><span class="kw">))</span><span class="ex">,</span></span>
+<span id="cb1-106"><a href="#cb1-106" tabindex="-1"></a>    <span class="ex">sprintf</span><span class="er">(</span><span class="st">"export %s=%s"</span><span class="ex">,</span> names<span class="er">(</span><span class="ex">envs</span><span class="kw">)</span><span class="ex">,</span> shQuote<span class="er">(</span><span class="ex">envs,</span> type = <span class="st">"sh"</span><span class="kw">))</span></span>
 <span id="cb1-107"><a href="#cb1-107" tabindex="-1"></a>  <span class="kw">))</span></span>
 <span id="cb1-108"><a href="#cb1-108" tabindex="-1"></a><span class="kw">}</span> <span class="ex">%</span><span class="op">&gt;</span></span>
 <span id="cb1-109"><a href="#cb1-109" tabindex="-1"></a></span>
@@ -317,8 +317,8 @@ machine.</p>
 <span id="cb1-133"><a href="#cb1-133" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"- job name: '&lt;%= job.name %&gt;'"</span></span>
 <span id="cb1-134"><a href="#cb1-134" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"- job log file: '&lt;%= log.file %&gt;'"</span></span>
 <span id="cb1-135"><a href="#cb1-135" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"- job uri: '&lt;%= uri %&gt;'"</span></span>
-<span id="cb1-136"><a href="#cb1-136" tabindex="-1"></a><span class="op">&lt;</span>%= <span class="ex">rscript_call</span> %<span class="op">&gt;</span> -e <span class="st">'batchtools::doJobCollection("&lt;%= uri %&gt;")'</span></span>
-<span id="cb1-137"><a href="#cb1-137" tabindex="-1"></a><span class="va">res</span><span class="op">=</span><span class="va">$?</span></span>
+<span id="cb1-136"><a href="#cb1-136" tabindex="-1"></a><span class="va">res</span><span class="op">=</span>0</span>
+<span id="cb1-137"><a href="#cb1-137" tabindex="-1"></a><span class="op">&lt;</span>%= <span class="ex">rscript_call</span> %<span class="op">&gt;</span> -e <span class="st">'batchtools::doJobCollection("&lt;%= uri %&gt;")'</span> <span class="kw">||</span> <span class="va">res</span><span class="op">=</span><span class="va">$?</span></span>
 <span id="cb1-138"><a href="#cb1-138" tabindex="-1"></a><span class="bu">echo</span> <span class="st">" - exit code: </span><span class="va">${res}</span><span class="st">"</span></span>
 <span id="cb1-139"><a href="#cb1-139" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Calling 'batchtools::doJobCollection()' ... done"</span></span>
 <span id="cb1-140"><a href="#cb1-140" tabindex="-1"></a><span class="bu">echo</span></span>
