@@ -2,6 +2,10 @@
 
 ## Bug Fixes
 
+ * The built-in LSF and OpenLava job-script templates formatted
+   resource declarations as `#BSUB -<key>=<value>` instead of
+   `#BSUB -<key> <value>`.
+
  * Unloading the **future.batchtools** package failed to remove the
    now-empty session cache directory (e.g. `.future/<session>/`).
 

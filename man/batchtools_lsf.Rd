@@ -157,9 +157,9 @@ and comprises:
   job_declarations <- job_resources[["asis"]]
   job_resources[["asis"]] <- NULL
     
-  ## Remaining resources are assumed to be of type '<key>=<value>'
+  ## Remaining resources are assumed to be of type '-<key> <value>'
   opts <- unlist(job_resources, use.names = TRUE)
-  opts <- sprintf("\%s=\%s", names(opts), opts)
+  opts <- sprintf("\%s \%s", names(opts), opts)
   job_declarations <- sprintf("#BSUB \%s", c(job_declarations, sprintf("-\%s", opts)))
   writeLines(job_declarations)
 \%>

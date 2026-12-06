@@ -53,6 +53,15 @@ for (name in c("lsf", "openlava", "torque")) {
   stopifnot(is.character(script), length(script) == 1L, nzchar(script))
 }
 
+for (name in c("lsf", "openlava")) {
+  strategy <- getExportedValue("future.batchtools", sprintf("batchtools_%s", name))
+  script <- future.batchtools::render_template(strategy, W = "00:10", M = "400")
+  stopifnot(
+    grepl("#BSUB -W 00:10", script, fixed = TRUE),
+    grepl("#BSUB -M 400", script, fixed = TRUE)
+  )
+}
+
 
 message("- Exceptions")
 res <- tryCatch({
