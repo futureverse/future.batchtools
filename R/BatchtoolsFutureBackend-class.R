@@ -570,11 +570,22 @@ status <- function(future, ...) {
     })
   } ## get_status()
 
+  append_result_error <- function(status, result) {
+    if (inherits(result, "FutureResult")) {
+      if (result_has_errors(result)) status <- unique(c("error", status))
+    } else if (inherits(result, "FutureError")) {
+      status <- unique(c("error", status))
+    }
+    status
+  }
+
   ## Known to be in its final state?
   if (getOption("future.batchtools.status.cache", TRUE)) {
     cached <- future$.status
-    if (identical(cached, c("defined", "finished", "started", "submitted"))) {
-      status <- cached
+    if (identical(cached, c("defined", "finished", "started", "submitted")) ||
+        identical(cached, c("error", "defined", "finished", "started", "submitted"))) {
+      status <- append_result_error(cached, future$result)
+      future$.status <- status
       return(status)
     }
   }
@@ -620,12 +631,7 @@ status <- function(future, ...) {
 
   status[status == "done"] <- "finished"
   
-  result <- future$result
-  if (inherits(result, "FutureResult")) {
-    if (result_has_errors(result)) status <- unique(c("error", status))
-  } else if (inherits(result, "FutureError")) {
-    status <- unique(c("error", status))
-  }
+  status <- append_result_error(status, future$result)
 
   ## Cache result
   future$.status <- status
