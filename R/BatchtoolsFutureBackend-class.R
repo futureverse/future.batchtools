@@ -477,7 +477,7 @@ print.BatchtoolsFuture <- function(x, ...) {
   ## batchtools specific
   config <- x$config
 
-  conf.file <- config$conf.file
+  conf.file <- backend[["conf.file"]]
   printf("batchtools configuration file: %s\n", file_info(conf.file))
   
   reg <- config$reg
