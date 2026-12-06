@@ -23,7 +23,7 @@ patchClusterFunctionsSlurm2 <- function(cf) {
   submitJob <- cf[["submitJob"]]
   env_submitJob <- new.env(parent = environment(submitJob))
   env_submitJob[["runOSCommand"]] <- function(..., stderr = NA) {
-    debug <- isTRUE(getOption("future.batchtools.debug"))
+    debug <- isTRUE(getOption("future.debug"))
     if (debug) {
       mdebugf_push("runOSCommand(..., stderr = %s) ...", stderr)
       mprint(list(args = list(..., stderr = stderr)))
@@ -60,7 +60,7 @@ patchClusterFunctionsSlurm2 <- function(cf) {
   } ## isJobQueued()
   
   cf$listJobsQueued <- function(reg) {
-    debug <- isTRUE(getOption("future.batchtools.debug"))
+    debug <- isTRUE(getOption("future.debug"))
     if (debug) {
       mdebugf_push("[makeClusterFunctionsSlurm2()]$listJobsQueued() ...")
       on.exit(mdebugf_pop())
