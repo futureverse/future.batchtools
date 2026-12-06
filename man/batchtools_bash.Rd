@@ -107,7 +107,7 @@ set -o pipefail # fail a pipeline if any command fails
 trap 'echo "ERROR: future.batchtools job script failed on line $LINENO" >&2; exit 1' ERR
 
 ## Redirect stdout and stderr to the batchtools log file
-exec > <\%= log.file \%> 2>&1
+exec > <\%= shQuote(log.file, type = "sh") \%> 2>&1
 
 <\%
   ## Work on a copy of 'resources', because this template is evaluated

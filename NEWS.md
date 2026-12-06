@@ -2,6 +2,10 @@
 
 ## Bug Fixes
 
+ * `batchtools_bash` failed when the job script or log file path
+   contained spaces (e.g. via working directory or
+   `future.cache.path`).
+
  * The built-in LSF and OpenLava job-script templates formatted
    resource declarations as `#BSUB -<key>=<value>` instead of
    `#BSUB -<key> <value>`.

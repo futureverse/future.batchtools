@@ -131,7 +131,7 @@ makeClusterFunctionsBash <- function(template = "bash", fs.latency = 0.0, ...) {
     
     ## A non-zero exit status is handled below
     output <- suppressWarnings({
-      system2(bin, args = c(script), stdout = TRUE, stderr = TRUE, wait = TRUE)
+      system2(bin, args = shQuote(script), stdout = TRUE, stderr = TRUE, wait = TRUE)
     })
     if (debug) {
       mdebug(paste(c(sprintf("[job output]: %s", output), ""), collapse = "\n"))
