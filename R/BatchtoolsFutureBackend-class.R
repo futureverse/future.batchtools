@@ -96,10 +96,12 @@ BatchtoolsFutureBackend <- function(
   if (!is.null(cluster.functions)) {
     stop_if_not(is.list(cluster.functions))
     stop_if_not(inherits(cluster.functions, "ClusterFunctions"))
+    stop_if_not(is.character(conf.file), length(conf.file) == 1L)
   } else {
     ## If 'cluster.functions' is not specified, then 'conf.file' must
     ## exist
-    if (!file_test("-f", conf.file)) {
+    stop_if_not(is.character(conf.file), length(conf.file) == 1L)
+    if (is.na(conf.file) || !file_test("-f", conf.file)) {
       stop("No such batchtools configuration file: ", sQuote(conf.file))
     }
   }

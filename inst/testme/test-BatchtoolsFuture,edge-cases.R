@@ -36,8 +36,18 @@ await <- future.batchtools:::await
 
 
 message("- BatchtoolsFutureBackend() without a configuration file")
+for (conf.file in list(tempfile(), NA_character_, NULL, character(0L), c("a", "b"), 123)) {
+  res <- tryCatch({
+    future.batchtools::BatchtoolsFutureBackend(conf.file = conf.file)
+  }, error = identity)
+  print(res)
+  stopifnot(inherits(res, "error"))
+}
 res <- tryCatch({
-  future.batchtools::BatchtoolsFutureBackend(conf.file = tempfile())
+  future.batchtools::BatchtoolsFutureBackend(
+    cluster.functions = fake_cluster_functions("Test"),
+    conf.file = NULL
+  )
 }, error = identity)
 print(res)
 stopifnot(inherits(res, "error"))
