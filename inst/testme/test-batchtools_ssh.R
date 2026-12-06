@@ -4,6 +4,12 @@ if (.Platform[["OS.type"]] != "windows") {
   message("*** batchtools_ssh() ...")
   
   plan(future.batchtools::batchtools_ssh, workers = rep("localhost", times = 2))
+  cf_workers <- environment(plan("backend")[["cluster.functions"]][["submitJob"]])[["workers"]]
+  stopifnot(
+    length(cf_workers) == 1L,
+    identical(cf_workers[[1]][["nodename"]], "localhost"),
+    identical(cf_workers[[1]][["ncpus"]], 2L)
+  )
   supports_ssh <- tryCatch({
     f <- future(42L)
     v <- value(f)

@@ -43,14 +43,17 @@ BatchtoolsSSHFutureBackend <- function(workers = availableWorkers(), fs.latency 
   ##
   ## in the submitJob() function created by makeClusterFunctionsSSH().
   ## /HB 2022-12-12
-  ssh_worker <- list(Worker$new(
-    "localhost",
-    ncpus = 1L,
-    max.load = .Machine$double.xmax  ## +Inf fails
-  ))
+  ncpus <- table(workers)
+  ssh_workers <- mapply(names(ncpus), as.integer(ncpus), FUN = function(hostname, ncpus) {
+    Worker$new(
+      hostname,
+      ncpus = ncpus,
+      max.load = .Machine$double.xmax  ## +Inf fails
+    )
+  }, SIMPLIFY = FALSE, USE.NAMES = FALSE)
 
   keep <- which(names(dotdotdot) %in% names(formals(makeClusterFunctionsSSH)))
-  args <- c(list(workers = ssh_worker), dotdotdot[keep], fs.latency = fs.latency)
+  args <- c(list(workers = ssh_workers), dotdotdot[keep], fs.latency = fs.latency)
   cluster.functions <- do.call(makeClusterFunctionsSSH, args = args)
 
   ## Drop used '...' arguments
