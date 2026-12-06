@@ -56,7 +56,7 @@ patchClusterFunctionsSlurm2 <- function(cf) {
 
     if (length(res) == 0) return(FALSE)
     
-    res %in% c("PENDING", "REQUEUED")
+    any(res %in% c("PENDING", "REQUEUED"))
   } ## isJobQueued()
   
   cf$listJobsQueued <- function(reg) {
