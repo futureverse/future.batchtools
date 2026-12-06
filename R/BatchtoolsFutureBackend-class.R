@@ -139,6 +139,8 @@ BatchtoolsFutureBackend <- function(
 #' @export
 BatchtoolsUniprocessFutureBackend <- function(workers = 1L, ...) {
   assert_no_positional_args_but_first()
+  if (is.function(workers)) workers <- workers()
+  stop_if_not(is.numeric(workers), length(workers) == 1L, !is.na(workers), workers == 1L)
   core <- BatchtoolsFutureBackend(workers = 1L, ...)
   class(core) <- c("BatchtoolsUniprocessFutureBackend", "BatchtoolsFutureBackend", "SequentialFutureBackend", "FutureBackend")
   core
