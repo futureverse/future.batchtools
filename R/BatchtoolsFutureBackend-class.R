@@ -878,6 +878,7 @@ result.BatchtoolsFuture <- function(future, cleanup = TRUE, ...) {
   result <- future$result
   if (!is.null(result)) {
     if (debug) mdebug("FutureResult already collected")
+    result <- discardResultOfCanceledFuture(future, result)
     if (inherits(result, "FutureError")) {
       stop(result)
     }
@@ -926,6 +927,8 @@ result.BatchtoolsFuture <- function(future, cleanup = TRUE, ...) {
       future[[".signaledConditions"]] <- NULL
     }
   }
+
+  result <- discardResultOfCanceledFuture(future, result)
 
   future[["result"]] <- result
   if (inherits(result, "FutureCanceledError")) {

@@ -1,5 +1,6 @@
 ## Private functions imported from 'future'
 assertOwner <- import_future("assertOwner")
+discardResultOfCanceledFuture <- import_future("discardResultOfCanceledFuture")
 readImmediateConditions <- import_future("readImmediateConditions")
 immediateConditionsPath <- import_future("immediateConditionsPath")
 fileImmediateConditionHandler <- import_future("fileImmediateConditionHandler")

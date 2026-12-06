@@ -2,6 +2,11 @@
 
 ## Bug Fixes
 
+ * `result()` on a canceled `batchtools` future whose worker still
+   produced a `FutureResult` (e.g. `cancel(f, interrupt = FALSE)` or
+   after already collecting the result) returned the `FutureResult`
+   instead of signaling a `FutureCanceledError`.
+
  * `batchtools_bash` failed when the job script or log file path
    contained spaces (e.g. via working directory or
    `future.cache.path`).
