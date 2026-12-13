@@ -22,4 +22,4 @@ nbrOfWorkers(evaluator)
 
 ## Value
 
-A number in \\\[1, Inf\]\\.
+A number in \\(\[1, Inf\]\\).

@@ -43,6 +43,7 @@ resources are expanded into scheduler directives."><!-- Global site tag (gtag.js
     <li><a class="dropdown-item" href="https://future.batchtools.futureverse.org">future.batchtools (backend)</a></li>
     <li><a class="external-link dropdown-item" href="https://future.callr.futureverse.org">future.callr (backend)</a></li>
     <li><a class="external-link dropdown-item" href="https://future.mirai.futureverse.org">future.mirai (backend)</a></li>
+    <li><a class="external-link dropdown-item" href="https://future.mizu.futureverse.org">future.mizu (backend)</a></li>
     <li><a class="external-link dropdown-item" href="https://future.tests.futureverse.org">future.tests</a></li>
     <li><a class="external-link dropdown-item" href="https://futurize.futureverse.org">futurize (map-reduce)</a></li>
     <li><a class="external-link dropdown-item" href="https://globals.futureverse.org">globals</a></li>
@@ -125,9 +126,9 @@ If <code>NULL</code> (default), the currently set future plan is used.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # Author: Henrik Bengtsson</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ######################################################################</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Job name</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --job-name=job744515772496cf337d0ec2a73ac11106</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --job-name=jobc6bd84826d98b2ff2085ab8eba6e72bd</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Direct streams to logfile</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --output=/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/logs/job744515772496cf337d0ec2a73ac11106.log</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --output=/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/logs/jobc6bd84826d98b2ff2085ab8eba6e72bd.log</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Resources needed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --time=00:05:00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --mem=200M</span>
@@ -165,11 +166,11 @@ If <code>NULL</code> (default), the currently set future plan is used.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Launch R and evaluate the batchtools R job</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo "Calling 'batchtools::doJobCollection()' ..."</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job name: 'job744515772496cf337d0ec2a73ac11106'"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job log file: '/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/logs/job744515772496cf337d0ec2a73ac11106.log'"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job uri: '/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/jobs/job744515772496cf337d0ec2a73ac11106.rds'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job name: 'jobc6bd84826d98b2ff2085ab8eba6e72bd'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job log file: '/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/logs/jobc6bd84826d98b2ff2085ab8eba6e72bd.log'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job uri: '/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/jobs/jobc6bd84826d98b2ff2085ab8eba6e72bd.rds'"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> res=0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Rscript -e 'batchtools::doJobCollection("/tmp/hb/Rtmp2nvJKa/future.batchtools_template_38ed732e71cdb3/jobs/job744515772496cf337d0ec2a73ac11106.rds")' || res=$?</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Rscript -e 'batchtools::doJobCollection("/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/jobs/jobc6bd84826d98b2ff2085ab8eba6e72bd.rds")' || res=$?</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo " - exit code: ${res}"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo "Calling 'batchtools::doJobCollection()' ... done"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo</span>
