@@ -1,3 +1,4 @@
+library(future)
 library(future.batchtools)
 
 strategies <- c("batchtools_interactive", "batchtools_local")

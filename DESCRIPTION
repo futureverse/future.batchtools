@@ -1,9 +1,9 @@
 Package: future.batchtools
 Version: 0.32.0-9021
 Depends:
-    R (>= 3.2.0),
-    future (>= 1.83.0)
+    R (>= 3.2.0)
 Imports:
+    future (>= 1.83.0),
     parallelly,
     batchtools (>= 0.9.17),
     tools,

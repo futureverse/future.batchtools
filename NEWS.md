@@ -1,5 +1,12 @@
 # Version (development version)
 
+## Significant Changes
+
+ * **future** is now imported, not attached, when **future.batchtools**
+   is loaded. Code that relied on `library(future.batchtools)` also
+   attaching **future**, e.g. to call `plan()` or `future()`
+   unqualified, now needs `library(future)` or `future::` prefixes.
+
 ## Bug Fixes
 
  * `result()` on a canceled `batchtools` future whose worker still

@@ -1,3 +1,4 @@
+library(future)
 library(future.batchtools)
 
 message("*** Futures - labels ...")
