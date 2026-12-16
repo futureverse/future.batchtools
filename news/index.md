@@ -2,6 +2,18 @@
 
 ## Version (development version)
 
+### Significant Changes
+
+- **future** is now imported, not attached, when **future.batchtools**
+  is loaded. Code that relied on
+  [`library(future.batchtools)`](https://future.batchtools.futureverse.org)
+  also attaching **future**, e.g. to call
+  [`plan()`](https://future.futureverse.org/reference/plan.html) or
+  [`future()`](https://future.futureverse.org/reference/future.html)
+  unqualified, now needs
+  [`library(future)`](https://future.futureverse.org) or `future::`
+  prefixes.
+
 ### Bug Fixes
 
 - [`result()`](https://future.futureverse.org/reference/result.html) on

@@ -126,9 +126,9 @@ If <code>NULL</code> (default), the currently set future plan is used.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # Author: Henrik Bengtsson</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ######################################################################</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Job name</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --job-name=jobc6bd84826d98b2ff2085ab8eba6e72bd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --job-name=job597dc270e97b87cc7a3e85d1a28acd0d</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Direct streams to logfile</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --output=/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/logs/jobc6bd84826d98b2ff2085ab8eba6e72bd.log</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --output=/tmp/hb/Rtmpe8KvD8/future.batchtools_template_375ac345ff7a5b/logs/job597dc270e97b87cc7a3e85d1a28acd0d.log</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Resources needed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --time=00:05:00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> #SBATCH --mem=200M</span>
@@ -166,11 +166,11 @@ If <code>NULL</code> (default), the currently set future plan is used.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ## Launch R and evaluate the batchtools R job</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo "Calling 'batchtools::doJobCollection()' ..."</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job name: 'jobc6bd84826d98b2ff2085ab8eba6e72bd'"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job log file: '/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/logs/jobc6bd84826d98b2ff2085ab8eba6e72bd.log'"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job uri: '/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/jobs/jobc6bd84826d98b2ff2085ab8eba6e72bd.rds'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job name: 'job597dc270e97b87cc7a3e85d1a28acd0d'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job log file: '/tmp/hb/Rtmpe8KvD8/future.batchtools_template_375ac345ff7a5b/logs/job597dc270e97b87cc7a3e85d1a28acd0d.log'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> echo "- job uri: '/tmp/hb/Rtmpe8KvD8/future.batchtools_template_375ac345ff7a5b/jobs/job597dc270e97b87cc7a3e85d1a28acd0d.rds'"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> res=0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Rscript -e 'batchtools::doJobCollection("/tmp/hb/RtmpAoWdka/future.batchtools_template_25bfb447bdfeed/jobs/jobc6bd84826d98b2ff2085ab8eba6e72bd.rds")' || res=$?</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Rscript -e 'batchtools::doJobCollection("/tmp/hb/Rtmpe8KvD8/future.batchtools_template_375ac345ff7a5b/jobs/job597dc270e97b87cc7a3e85d1a28acd0d.rds")' || res=$?</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo " - exit code: ${res}"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo "Calling 'batchtools::doJobCollection()' ... done"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> echo</span>

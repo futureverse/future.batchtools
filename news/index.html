@@ -71,6 +71,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
 <div class="section level3">
+<h3 id="significant-changes-development-version">Significant Changes<a class="anchor" aria-label="anchor" href="#significant-changes-development-version"></a></h3>
+<ul><li>
+<strong>future</strong> is now imported, not attached, when <strong>future.batchtools</strong> is loaded. Code that relied on <code><a href="https://future.batchtools.futureverse.org">library(future.batchtools)</a></code> also attaching <strong>future</strong>, e.g. to call <code><a href="https://future.futureverse.org/reference/plan.html" class="external-link">plan()</a></code> or <code><a href="https://future.futureverse.org/reference/future.html" class="external-link">future()</a></code> unqualified, now needs <code><a href="https://future.futureverse.org" class="external-link">library(future)</a></code> or <code>future::</code> prefixes.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled <code>batchtools</code> future whose worker still produced a <code>FutureResult</code> (e.g. <code>cancel(f, interrupt = FALSE)</code> or after already collecting the result) returned the <code>FutureResult</code> instead of signaling a <code>FutureCanceledError</code>.</p></li>
 <li><p><code>batchtools_bash</code> failed when the job script or log file path contained spaces (e.g. via working directory or <code>future.cache.path</code>).</p></li>
