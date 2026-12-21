@@ -70,7 +70,7 @@ of queued jobs. The default is
 \code{getOption("\link{future.batchtools.workers}", 100)}.}
 
 \item{nodename}{[\code{character(1)}]\cr
-Nodename of the master host. All commands are send via SSH to this host. Only works iff
+Nodename of the master host. All commands are sent via SSH to this host. Only works iff
 \enumerate{
   \item{Passwordless authentication (e.g., via SSH public key authentication) is set up.}
   \item{The file directory is shared across machines, e.g. mounted via SSHFS.}
