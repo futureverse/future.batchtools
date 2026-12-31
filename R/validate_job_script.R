@@ -1,8 +1,24 @@
+## Checks that the shell can parse a trivial script.  This is not the case
+## for, for instance, the WSL launcher 'C:/Windows/System32/bash.exe' on
+## MS Windows, when there is no Linux distribution installed, or when it
+## cannot access Windows paths
+can_validate_with <- function(bin) {
+  probe <- tempfile(fileext = ".sh")
+  on.exit(unlink(probe))
+  writeLines(":", con = probe)
+  output <- suppressWarnings(
+    system2(bin, args = c("-n", shQuote(probe)), stdout = TRUE, stderr = TRUE)
+  )
+  status <- attr(output, "status")
+  is.null(status) || status == 0L
+}
+
+
 ## Validates the syntax of a rendered job script using 'bash -n' (or 'sh -n'),
 ## which parses the script without evaluating it. Only scripts with a
 ## Bash/POSIX-shell shebang are validated; all other scripts are skipped.
 ## Returns the pathname invisibly, or throws an error if a syntax error
-## is detected.
+## is detected.  Validation is skipped if the shell does not work.
 validate_job_script <- function(pathname) {
   if (!isTRUE(getOption("future.batchtools.script.validate", TRUE))) {
     return(invisible(pathname))
@@ -25,7 +41,7 @@ validate_job_script <- function(pathname) {
     system2(bin, args = c("-n", shQuote(pathname)), stdout = TRUE, stderr = TRUE)
   )
   status <- attr(output, "status")
-  if (!is.null(status) && status != 0L) {
+  if (!is.null(status) && status != 0L && can_validate_with(bin)) {
     stopf("The generated job script has a syntax error according to '%s -n' (exit code %d): %s\n%s\nScript: %s\nIf this is a false positive, disable validation by setting option 'future.batchtools.script.validate' to FALSE.",
           shell, status, pathname, paste(output, collapse = "\n"), pathname)
   }

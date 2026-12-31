@@ -32,6 +32,26 @@ writeLines(c("#!/bin/zsh-does-not-exist", "if true; then"), con = script)
 stopifnot(identical(validate(script), script))
 
 
+if (.Platform[["OS.type"]] != "windows") {
+  message("- Shell that cannot run scripts")
+  ## For example, on MS Windows, 'bash' may be the WSL launcher, which
+  ## fails for all scripts if no Linux distribution is installed
+  dummy_path <- tempfile()
+  dir.create(dummy_path)
+  dummy_bash <- file.path(dummy_path, "bash")
+  writeLines(c("#!/bin/sh", "echo 'no shell here'", "exit 1"), con = dummy_bash)
+  Sys.chmod(dummy_bash, mode = "0755")
+  path <- Sys.getenv("PATH")
+  Sys.setenv(PATH = paste(dummy_path, path, sep = .Platform[["path.sep"]]))
+  writeLines(c("#!/bin/bash", "echo 'ok'"), con = script)
+  res <- tryCatch(validate(script), error = identity)
+  Sys.setenv(PATH = path)
+  unlink(dummy_path, recursive = TRUE)
+  print(res)
+  stopifnot(identical(res, script))
+}
+
+
 if (has_bash) {
   message("- Bash scripts")
 

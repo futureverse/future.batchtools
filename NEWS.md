@@ -9,6 +9,11 @@
 
 ## Bug Fixes
 
+ * Job-script validation reported a syntax error in valid scripts when
+   the shell itself did not work, e.g. when `bash` on MS Windows is the
+   WSL launcher without an installed Linux distribution. Now the
+   validation is skipped in such cases.
+
  * A future that needed a package that is not installed on the worker
    gave a `BatchtoolsFutureError`. Now it gives a `FutureLaunchError`,
    as with other future backends. The same applies to other jobs that
