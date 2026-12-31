@@ -186,7 +186,7 @@ print.BatchtoolsFutureBackend <- function(x, ...) {
 }
 
 
-#' @importFrom batchtools saveRegistry batchExport batchMap setJobNames submitJobs
+#' @importFrom batchtools batchExport batchMap setJobNames submitJobs
 #' @importFrom future launchFuture
 #' @export
 launchFuture.BatchtoolsFutureBackend <- local({
@@ -251,32 +251,7 @@ launchFuture.BatchtoolsFutureBackend <- local({
     ## Register finalizer?
     if (backend[["finalize"]]) future <- add_finalizer(future)
 
-    ## (ii) Attach packages that needs to be attached
-    packages <- future$packages
-    if (length(packages) > 0) local({
-      if (debug) {
-        mdebugf_push("Attaching %d packages (%s) ...",
-                     length(packages), hpaste(sQuote(packages)))
-        on.exit(mdebug_pop())
-      }
-  
-      ## Record which packages in 'pkgs' that are loaded and
-      ## which of them are attached (at this point in time).
-      is_loaded <- is.element(packages, loadedNamespaces())
-      is_attached <- is.element(packages, attached_packages())
-  
-      ## FIXME: Update the expression such that the new session
-      ## will have the same state of (loaded, attached) packages.
-  
-      reg$packages <- packages
-      with_stealth_rng({
-        saveRegistry(reg = reg)
-      })
-    })
-    ## Not needed anymore
-    packages <- NULL
-  
-    ## (iii) Export globals?
+    ## (ii) Export globals?
     if (length(future$globals) > 0) {
       batchExport(export = future$globals, reg = reg)
     }
@@ -289,11 +264,23 @@ launchFuture.BatchtoolsFutureBackend <- local({
       }
 
       data <- getFutureData(future)
+
+      ## The job creates a marker file just before it evaluates the future.
+      ## If the job fails and there is no such file, then the future was
+      ## never evaluated, i.e. it failed to launch
+      eval_future <- function(data, marker) {
+        evalFuture <- future:::evalFuture
+        file.create(marker)
+        evalFuture(data)
+      }
+      environment(eval_future) <- baseenv()
     
       ## WORKAROUND: batchtools::batchMap() updates the RNG state,
       ## which we must make sure to undo.
       with_stealth_rng({
-        jobid <- batchMap(fun = future:::evalFuture, list(data), reg = reg)
+        jobid <- batchMap(fun = eval_future, list(data),
+                          more.args = list(marker = evaluation_marker(reg)),
+                          reg = reg)
       })
       jobid
     })
@@ -657,6 +644,12 @@ finished <- function(future, ...) {
 
 
 
+## Path to the file that a job creates when it starts evaluating the future
+evaluation_marker <- function(reg) {
+  file.path(reg$file.dir, "future-evaluation-started")
+}
+
+
 #' Logged output of batchtools future
 #'
 #' @param future The future.
@@ -969,7 +962,7 @@ result.BatchtoolsFuture <- function(future, cleanup = TRUE, ...) {
 
 #' @importFrom future FutureCanceledError FutureInterruptError FutureLaunchError FutureWarning
 #' @importFrom batchtools loadResult waitForJobs
-#' @importFrom utils tail
+#' @importFrom utils file_test tail
 await <- function(future, cleanup = TRUE, ...) {
   backend <- future[["backend"]]
   timeout <- backend[["future.wait.timeout"]]
@@ -1032,6 +1025,11 @@ await <- function(future, cleanup = TRUE, ...) {
         loadResult(reg = reg, id = jobid)
       })
       
+      ## Failed to launch, e.g. a package is missing on the worker?
+      if (inherits(result, "FutureLaunchError")) {
+        class(result) <- c("BatchtoolsFutureError", class(result))
+      }
+      
       if (inherits(result, "FutureResult")) {
         prototype_fields <- c(prototype_fields, "batchtools_log")
         ## Since we're already collected the results, the log file
@@ -1045,7 +1043,12 @@ await <- function(future, cleanup = TRUE, ...) {
       msg <- sprintf(
               "BatchtoolsFutureError for %s ('%s') captured by batchtools: %s",
               class(future)[1], label, loggedError(future))
-      result <- BatchtoolsFutureError(msg, future = future)
+      if (file_test("-f", evaluation_marker(reg))) {
+        result <- BatchtoolsFutureError(msg, future = future)
+      } else {
+        result <- FutureLaunchError(msg, future = future)
+        class(result) <- c("BatchtoolsFutureError", class(result))
+      }
     } else if ("expired" %in% stat) {
       ## NOTE: If a batchtools job crashes or is killed, then it gets status
       ## 'expired'. In such cases, we should throw a FutureInterruptError.

@@ -9,6 +9,13 @@
 
 ## Bug Fixes
 
+ * A future that needed a package that is not installed on the worker
+   gave a `BatchtoolsFutureError`. Now it gives a `FutureLaunchError`,
+   as with other future backends. The same applies to other jobs that
+   fail before the future is evaluated, e.g. when the working
+   directory does not exist on the worker. These errors are still of
+   class `BatchtoolsFutureError` too.
+
  * `result()` on a canceled `batchtools` future whose worker still
    produced a `FutureResult` (e.g. `cancel(f, interrupt = FALSE)` or
    after already collecting the result) returned the `FutureResult`
