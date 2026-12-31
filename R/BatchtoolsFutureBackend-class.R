@@ -997,9 +997,6 @@ await <- function(future, cleanup = TRUE, ...) {
   if (debug) mdebugf_push("batchtools::waitForJobs(..., timeout = %s) ...", timeout)
   res <- waitForJobs(ids = jobid, timeout = timeout, sleep = sleep_fcn,
                      stop.on.error = FALSE, reg = reg)
-  if (!isTRUE(res)) {
-    warning(FutureWarning(sprintf("batchtools::waitForJobs(..., timeout = %s) returned FALSE", timeout), future = future))
-  }
   if (debug) {
     mdebugf("Result: %s", res)
     mdebugf_pop()
@@ -1009,6 +1006,12 @@ await <- function(future, cleanup = TRUE, ...) {
   if (debug) {
     mdebugf("status(): %s", paste(sQuote(stat), collapse = ", "))
     mdebug_pop()
+  }
+
+  ## waitForJobs() returns FALSE also for jobs that failed, which is reported
+  ## as an error below
+  if (!isTRUE(res) && !any(c("error", "expired") %in% stat)) {
+    warning(FutureWarning(sprintf("batchtools::waitForJobs(..., timeout = %s) returned FALSE", timeout), future = future))
   }
 
   finished <- is_na(stat) || any(c("finished", "error", "expired") %in% stat)
