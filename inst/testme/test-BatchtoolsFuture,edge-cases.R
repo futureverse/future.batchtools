@@ -136,6 +136,26 @@ res <- tryCatch(delete(f, onMissing = "error"), error = identity)
 stopifnot(inherits(res, "BatchtoolsFutureError"))
 
 
+message("- Printing a future whose registry is deleted and that has an error")
+## A canceled, already collected future
+f <- future(42L)
+stopifnot(value(f) == 42L)
+path <- f[["config"]][["reg"]][["file.dir"]]
+stopifnot(!file_test("-d", path))
+f <- cancel(f)
+print(f)
+stopifnot(is.null(future.batchtools:::loggedError(f)))
+
+## An error that is detected only after the registry is deleted
+oopts2 <- options(future.rng.onMisuse = "error")
+f <- future(stats::rnorm(1L))
+res <- tryCatch(value(f), error = identity)
+stopifnot(inherits(res, "RngFutureError"))
+print(res)
+print(f)
+options(oopts2)
+
+
 message("- Backend argument 'delete' is \"never\"")
 f <- future(42L)
 resolve(f)

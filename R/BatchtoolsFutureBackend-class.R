@@ -488,9 +488,11 @@ print.BatchtoolsFuture <- function(x, ...) {
   if (any(c("finished", "error", "expired") %in% status)) {
     if ("error" %in% status) {
       lines <- loggedError(x)
-      lines <- sprintf("[error] %s", lines)
-      lines <- paste(lines, collapse = "\n")
-      printf("Error captured by batchtools:\n%s\n", lines)
+      if (!is.null(lines)) {
+        lines <- sprintf("[error] %s", lines)
+        lines <- paste(lines, collapse = "\n")
+        printf("Error captured by batchtools:\n%s\n", lines)
+      }
     }
     lines <- loggedOutput(x)
     lines <- sprintf("[output] %s", lines)
@@ -684,6 +686,8 @@ loggedError.BatchtoolsFuture <- function(future, ...) {
   config <- future$config
   reg <- config$reg
   if (!inherits(reg, "Registry")) return(NULL)
+  ## The registry may be deleted, although the status is cached
+  if (!file_test("-d", reg$file.dir)) return(NULL)
   jobid <- config$jobid
   res <- getErrorMessages(reg = reg, ids = jobid)  ### CHECKED
   msg <- res$message
